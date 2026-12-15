@@ -1,57 +1,64 @@
 /* Accordion (pestañas) */
 .accordion-container {
     display: flex;            /* Para poner las pestañas en una fila */
+    flex-wrap: wrap;          /* Si no caben, pasan a la siguiente fila */
     justify-content: center;
     gap: 10px;                /* Espaciado entre las pestañas */
     margin: 20px 0;
 }
 
 .accordion {
+    box-sizing: border-box;
+    flex: 1 1 0;              /* Las 7 pestañas se reparten el ancho disponible */
+    min-width: 0;
+    max-width: 184px;         /* Tamaño original en pantallas grandes */
     background-color: #111;
     border: 2px solid #00ff00;
     color: #00ff00;
     cursor: pointer;
-    padding: 20px;
-    width: 140px;
+    padding: 10px;
     text-align: center;
-    font-size: 1.5rem;
+    font-size: clamp(0.85rem, 1.6vw, 1.5rem); /* antes 1.5rem fijo */
     font-family: 'Courier New', Courier, monospace;
     transition: background-color 0.3s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 60px;                 /* Fija una altura para las pestañas */
+    min-height: 60px;         /* Altura mínima de las pestañas */
+    overflow-wrap: anywhere;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
     /* Colores asociados a cada pecado */
-.accordion.lust:hover {
-    background-color: #850885; /* Lujuria - morado oscuro */
+.accordion.lust    { --sin-color: #850885; } /* Lujuria - morado oscuro */
+.accordion.gluttony { --sin-color: #cc5992; } /* Gula - rosa */
+.accordion.greed   { --sin-color: #8e6f00; } /* Avaricia - dorado oscuro */
+.accordion.sloth   { --sin-color: #595959; } /* Pereza - gris */
+.accordion.anger   { --sin-color: #870f0f; } /* Ira - rojo oscuro */
+.accordion.envy    { --sin-color: #316a19; } /* Envidia - verde oscuro */
+.accordion.pride   { --sin-color: #113d56; } /* Soberbia - azul oscuro */
+
+/* Al pulsar (táctil) o navegar con teclado */
+.accordion:active,
+.accordion:focus-visible {
+    background-color: var(--sin-color, #111);
 }
-.accordion.gluttony:hover {
-    background-color: #cc5992; /* Gula - rosa */
-}
-.accordion.greed:hover {
-    background-color: #8e6f00; /* Avaricia - dorado oscuro */
-}
-.accordion.sloth:hover {
-    background-color: #595959; /* Pereza - gris */
-}
-.accordion.anger:hover {
-    background-color: #870f0f; /* Ira - rojo oscuro */
-}
-.accordion.envy:hover {
-    background-color: #316a19; /* Envidia - verde oscuro */
-}
-.accordion.pride:hover {
-    background-color: #113d56; /* Soberbia - azul oscuro */
+
+/* Hover solo con ratón (en táctil el color se quedaba pegado) */
+@media (hover: hover) {
+    .accordion:hover {
+        background-color: var(--sin-color, #111);
+    }
 }
 
 .panel {
     background-color: #111;
     overflow: hidden;
+    overflow-wrap: break-word;
     color: #ddd;
     padding: 15px;
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 0.8rem + 0.6vw, 1.2rem); /* antes 1.2rem fijo */
     border-top: 1px solid #00ff00;
     display: none;
 }
@@ -70,9 +77,59 @@
 
 .image {
     margin-right: 20px;
+    max-width: 100%;
+}
+
+img.image,
+.image img {
+    height: auto;
 }
 
 .text {
     max-width: 60%;
     text-align: left;
+}
+
+
+/* Responsive */
+
+/* Tablets y portátiles pequeños: pestañas en dos filas (4 + 3) */
+@media (max-width: 900px) {
+    .accordion {
+        flex: 0 0 calc(25% - 8px);
+        max-width: none;
+        font-size: clamp(1rem, 2.6vw, 1.3rem);
+    }
+}
+
+/* Móviles: imagen arriba, texto debajo; pestañas de 2 en 2 */
+@media (max-width: 768px) {
+    .content-container {
+        flex-direction: column;
+    }
+
+    .image {
+        margin: 0 0 16px 0;
+    }
+
+    .text {
+        max-width: 100%;
+    }
+
+    /* blockquote trae 40px de margen a cada lado por defecto: en móvil sobra */
+    .panel blockquote {
+        margin: 1em 8px;
+    }
+}
+
+@media (max-width: 560px) {
+    .accordion {
+        flex: 0 0 calc(50% - 5px);
+        min-height: 52px;
+        font-size: 1rem;
+    }
+
+    .panel {
+        padding: 12px;
+    }
 }

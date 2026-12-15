@@ -10,9 +10,11 @@ form label {
 }
 
 form input {
+    box-sizing: border-box;
     width: 80%;
+    max-width: 600px;
     padding: 10px;
-    font-size: 16px;
+    font-size: 16px; /* no bajar de 16px: en iPhone menos de eso hace zoom al escribir */
     border: 2px solid #00ff00;
     background: #000;
     color: #00ff00;
@@ -21,14 +23,37 @@ form input {
 form button {
     margin-top: 20px;
     padding: 10px 20px;
+    min-height: 44px; /* tamaño mínimo cómodo para el dedo */
     font-size: 16px;
     background-color: #00ff00;
     color: #000;
     border: none;
     cursor: pointer;
     transition: background-color 0.3s;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
-form button:hover {
+form button:active {
     background-color: #00cc00;
+}
+
+@media (hover: hover) {
+    form button:hover {
+        background-color: #00cc00;
+    }
+}
+
+
+/* Responsive */
+@media (max-width: 600px) {
+    form input {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    form button {
+        width: 100%;
+    }
 }

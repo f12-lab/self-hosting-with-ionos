@@ -1,0 +1,120 @@
+/* Botón EXIT compartido.
+   Lo cargan main.css y videojs-matrix.css con @import, así hay una sola definición.
+   El muñeco (run.png, en esta misma carpeta) se usa como máscara: toma el color del
+   texto en cada estado. El <img> del HTML se oculta, así que no hace falta tocar el HTML. */
+
+.return-button {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));   /* respeta el notch en móviles */
+    left: max(16px, env(safe-area-inset-left));
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;            /* zona táctil cómoda */
+    padding: 6px 12px;
+
+    color: #000;
+    background-color: #00ff00;
+    border: 2px solid #00ff00;
+    border-radius: 0;
+
+    text-decoration: none;
+    box-shadow: 0 0 6px rgba(0, 255, 0, 0.8);
+    z-index: 100;
+
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.exit-text {
+    font-size: clamp(0.85rem, 1vw, 1.05rem);
+    font-weight: bold;
+    color: inherit;              /* sigue el color del botón */
+    white-space: nowrap;
+}
+
+.exit-icon {
+    position: relative;
+    display: block;
+    flex: none;
+    width: clamp(20px, 2vw, 26px);
+    aspect-ratio: 1;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.exit-icon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    -webkit-mask: url("run.png") center / contain no-repeat;
+            mask: url("run.png") center / contain no-repeat;
+}
+
+.exit-icon img {
+    display: none;               /* el dibujo sale de la máscara de arriba */
+}
+
+/* Estado activo: al pulsar (táctil) y al navegar con teclado */
+.return-button:active,
+.return-button:focus-visible {
+    color: #00ff00;
+    background-color: #000;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.9);
+}
+
+.return-button:active .exit-icon,
+.return-button:focus-visible .exit-icon {
+    transform: translateX(6px);  /* el muñeco sale corriendo */
+    filter: drop-shadow(0 0 10px rgba(0, 255, 0, 0.8));
+}
+
+.return-button:focus-visible {
+    outline: 2px solid #00ff00;
+    outline-offset: 3px;
+}
+
+/* Hover solo en dispositivos con ratón (en táctil se quedaba "pegado") */
+@media (hover: hover) {
+    .return-button:hover {
+        color: #00ff00;
+        background-color: #000;
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.9);
+    }
+
+    .return-button:hover .exit-icon {
+        transform: translateX(6px);
+        filter: drop-shadow(0 0 10px rgba(0, 255, 0, 0.8));
+    }
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .return-button {
+        top: max(8px, env(safe-area-inset-top));
+        left: max(8px, env(safe-area-inset-left));
+    }
+}
+
+/* Móviles: solo el muñeco en un cuadrado de 44×44.
+   El texto sigue ahí, oculto a la vista, para los lectores de pantalla. */
+@media (max-width: 600px) {
+    .return-button {
+        width: 44px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .exit-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}

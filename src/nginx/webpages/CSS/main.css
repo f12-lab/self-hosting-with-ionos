@@ -1,4 +1,11 @@
+@import url("exit-button.css"); /* botón EXIT compartido (una sola definición) */
+
 /* General Styles */
+html {
+    -webkit-text-size-adjust: 100%; /* Evita que iOS agrande el texto al girar el móvil */
+    text-size-adjust: 100%;
+}
+
 html, body {
     height: 100%; /* Asegura que html y body ocupen toda la altura del viewport en todos los navegadores*/
     margin: 0;
@@ -14,13 +21,16 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh; /* altura mínima de la pantalla */
+    min-height: 100dvh; /* en móviles descuenta la barra del navegador */
     margin: 0;
+    overflow-x: hidden; /* evita scroll horizontal por brillos y sombras */
 }
 
 /* Contenedor principal */
 .container {
     flex: 1;
     width: 80%;
+    max-width: 1400px; /* en monitores muy anchos no se estira sin fin */
     margin: 0 auto;
 }
 
@@ -34,7 +44,8 @@ body {
 }
 
 .header h1 {
-    font-size: 36px;
+    font-size: clamp(1.5rem, 5vw, 2.25rem); /* antes 36px fijos */
+    overflow-wrap: anywhere;
     color: #00ff00;
     text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #00ff00;
 }
@@ -43,13 +54,14 @@ body {
 .content {
     background-color: #000;
     border: 2px solid #00ff00;
-    padding: 30px;
+    padding: clamp(16px, 4vw, 30px); /* antes 30px fijos */
     margin: 20px 0;
+    overflow-wrap: break-word;
     text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
 }
 
 .content p {
-    font-size: 20px;
+    font-size: clamp(1rem, 0.5rem + 1.5vw, 1.25rem); /* antes 20px fijos */
     color: #00ff00;
     line-height: 1.6;
     margin-bottom: 15px;
@@ -72,13 +84,27 @@ body {
     display: inline-block;
     text-align: center;
     transition: all 0.3s ease-in-out;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.button:hover {
+/* Pulsado (táctil) y teclado */
+.button:active,
+.button:focus-visible {
     color: #00ff00;
     background-color: #000;
     border: 2px solid #00ff00;
     box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+}
+
+/* Hover solo en dispositivos con ratón (en táctil se quedaba "pegado") */
+@media (hover: hover) {
+    .button:hover {
+        color: #00ff00;
+        background-color: #000;
+        border: 2px solid #00ff00;
+        box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+    }
 }
 
 /* Footer */
@@ -103,6 +129,7 @@ canvas {
     width: 100%;
     height: 100%;
     z-index: -1;
+    pointer-events: none; /* nunca bloquea toques ni clics */
 }
 
 /* img */
@@ -114,59 +141,91 @@ canvas {
     border: 3px solid #00ff00;
 }
 
-.return-button {
-    position: fixed;
-    top: 16px;
-    left: 16px;
-
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-
-    padding: 6px 10px;
-    background-color: #00ff00;
-    border: 2px solid #00ff00;
-    border-radius: 0;
-
-    text-decoration: none;
-    box-shadow: 0 0 6px rgba(0, 255, 0, 0.8);
-    z-index: 100;
-
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.exit-text {
-    font-size: clamp(0.85rem, 1vw, 1.05rem);
-    font-weight: bold;
-    color: #000;
-    white-space: nowrap;
-}
-
-.exit-icon img {
-    width: clamp(20px, 2vw, 26px);
-    transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-/* Estilo para el texto EXIT */
-@media (hover: hover) {
-
-    .return-button:hover {
-        background-color: #000;
-        color: #00ff00;
-        box-shadow: 0 0 20px rgba(0, 255, 0, 0.9);
-    }
-
-    /* Estilo del botón al pasar el ratón */
-    .return-button:hover .exit-text {
-        color: #00ff00;
-    }
-
-    /* Efecto en el ícono al pasar el ratón */
-    .return-button:hover .exit-icon img {
-        transform: translateX(6px);
-        filter: drop-shadow(0 0 10px rgba(0, 255, 0, 0.8));
+/* Accesibilidad: respeta "reducir movimiento" del sistema (cubo, pirámide, popups) */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
 
 
 /*Responsive*/
+
+/* Pantallas grandes (2K / 4K) */
+@media (min-width: 1600px) {
+    body {
+        font-size: 20px;
+    }
+
+    .content p {
+        font-size: 1.375rem;
+    }
+}
+
+/* Tablets y portátiles pequeños */
+@media (max-width: 1024px) {
+    .container {
+        width: 90%;
+    }
+}
+
+/* Móviles y tablets en vertical */
+@media (max-width: 768px) {
+    .container {
+        width: 92%;
+    }
+
+    /* Deja sitio arriba para que el botón EXIT fijo no tape el título */
+    body:has(.return-button) .container {
+        padding-top: 52px;
+    }
+
+    .header {
+        padding: 14px;
+        margin: 14px 0;
+    }
+
+    .content {
+        margin: 14px 0;
+    }
+
+    .content img:not(.tool-item img) {
+        width: 80%;
+    }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+    body {
+        font-size: 16px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .content img:not(.tool-item img) {
+        width: 100%;
+    }
+
+    /* Botones apilados y fáciles de pulsar */
+    .button-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .button {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 320px;
+        margin: 6px 0;
+        font-size: 16px;
+    }
+
+    .footer {
+        font-size: 12px;
+    }
+}

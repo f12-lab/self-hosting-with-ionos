@@ -8,33 +8,39 @@
     left: 0; top: 0;
     width: 100%; height: 100%;
     background-color: rgba(0, 0, 0, 0.7);
+    overflow-y: auto;            /* si el popup no cabe (móvil horizontal), hace scroll dentro */
+    overscroll-behavior: contain;
 }
 
     /* Contenido del popup */
 .popup-content {
+    box-sizing: border-box;
     background-color: #000;
     color: #00ff00;
     border-radius: 0;
     border: 2px solid #00ff00;
     padding: 30px 40px;
     width: 60%;
-    max-width: 700px;
-    margin: 10% auto;
+    max-width: 780px;
+    margin: 10vh auto;
     text-align: center;
     position: relative;
     animation: fadeIn 0.3s ease;
     font-family: 'Courier New', monospace;
 }
 
-    /* Botón de cierre */
+    /* Botón de cierre (área táctil ampliada, mismo aspecto visual) */
 .close-popup {
     position: absolute;
-    top: 15px;
-    right: 25px;
+    top: 7px;
+    right: 13px;
+    padding: 8px 12px;
+    line-height: 1;
     font-size: 28px;
     font-weight: bold;
     cursor: pointer;
     color: #00ff00;
+    touch-action: manipulation;
 }
 
     /* Lista de herramientas */
@@ -74,13 +80,40 @@
     font-family: 'Courier New', monospace;
 }
 
-    /* Efecto hover en la imagen */
-.tool-item:hover img {
-    transform: scale(1.1);
+    /* Efecto hover en la imagen (solo con ratón) */
+@media (hover: hover) {
+    .tool-item:hover img {
+        transform: scale(1.1);
+    }
 }
 
     /* Animación */
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(-20px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Responsive */
+@media (max-width: 900px) {
+    .popup-content {
+        width: 85%;
+    }
+}
+
+@media (max-width: 600px) {
+    .popup-content {
+        width: 92%;
+        padding: 44px 16px 24px;
+        margin: 6vh auto;
+    }
+
+    .tools-list {
+        gap: 20px;
+    }
+
+    .tool-item img {
+        width: 64px;
+        height: 64px;
+    }
 }

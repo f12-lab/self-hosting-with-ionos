@@ -6,13 +6,17 @@
     padding: 15px;
     cursor: pointer;
     transition: background-color 0.3s ease, border-color 0.3s ease;
+    overflow-wrap: anywhere; /* palabras o enlaces largos no rompen el diseño en móvil */
 }
 
-.project-card:hover {
-    background-color: #000;
-    color: #00ff00;
-    border-color: #00ff00;
-    box-shadow: 3px 3px 5px rgba(0, 255, 0, 0.2);
+/* Hover solo con ratón (en táctil se quedaba la tarjeta "pegada") */
+@media (hover: hover) {
+    .project-card:hover {
+        background-color: #000;
+        color: #00ff00;
+        border-color: #00ff00;
+        box-shadow: 3px 3px 5px rgba(0, 255, 0, 0.2);
+    }
 }
 
 .project-header {
@@ -52,15 +56,21 @@
     cursor: pointer;
     text-decoration: none;
     transition: all 0.3s ease-in-out;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.project-button:hover {
-    background-color: #00FF00;
-    color: black;
-    transform: scale(1.1);
+@media (hover: hover) {
+    .project-button:hover {
+        background-color: #00FF00;
+        color: black;
+        transform: scale(1.1);
+    }
 }
 
 .project-button:active {
+    background-color: #00FF00;
+    color: black;
     transform: scale(1);
 }
 
@@ -68,4 +78,26 @@ hr {
     border: none; 
     height: 2px; 
     background-color: #00ff00; 
+}
+
+
+/* Responsive */
+
+/* Pantallas táctiles: botones más grandes para el dedo */
+@media (pointer: coarse) {
+    .project-button {
+        padding: 10px 16px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .project-card {
+        padding: 12px;
+    }
+
+    .project-details,
+    .project-description {
+        font-size: 0.95rem;
+    }
 }

@@ -1,32 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fondomarcador</title>
     <link rel="stylesheet" href="CSS/main.css">
     <link rel="stylesheet" href="CSS/popups.css">
+    <link rel="stylesheet" href="CSS/index.css">
     <link rel="icon" type="image/x-icon" href=".favicon/logo.ico">
 </head>
 <body>
     <canvas id="canvas"></canvas>
-    
+
     <div class="container">
         <div class="header">
-            <h1>Bienvenido a Fondomarcador.com</h1>
+            <!-- Mismo icono que el favicon, inclinado. Es decorativo (alt vacío). -->
+            <img class="logo-tilt" src=".favicon/logo.ico" alt="" width="80" height="80">
+            <h1 class="glitch">Bienvenido a Fondomarcador.com</h1>
         </div>
+
         <div class="content">
-            <p>Gracias por visitar mi servidor. Aquí encontrará diversas herramientas, proyectos e información sobre mí.</P> 
-            <p>Si tiene alguna pregunta, no dude en contactar conmigo.</p>
-        
+            <div class="intro">
+                <!-- La terminal se escribe letra a letra mediante JavaScript/terminal.js. -->
+                <div class="terminal" id="terminal" aria-label="Terminal de bienvenida" aria-live="polite">
+                    <p class="terminal-line">
+                        <span class="t-text" data-slow>&gt; Despierta, cibernauta...</span>
+                    </p>
+                    <p class="terminal-line">
+                        <span class="t-text">&gt; SYN → SYN-ACK → ACK</span>
+                        <span class="t-lead" aria-hidden="true"></span>
+                        <span class="t-text t-status">200 OK</span>
+                    </p>
+                    <p class="terminal-line">
+                        <span class="t-text">&gt; GET / HTTP/1.1</span>
+                        <span class="t-lead" aria-hidden="true"></span>
+                        <span class="t-text t-status">200 OK</span>
+                    </p>
+                    <p class="terminal-line">
+                        <span class="t-text">&gt; Sigue al conejo blanco.</span>
+                    </p>
+                </div>
+
+                <div class="intro-copy">
+                    <p>Gracias por visitar mi servidor. Aquí encontrará diversas herramientas, proyectos e información sobre mí.</p>
+                    <p>Si tiene alguna pregunta, no dude en contactar conmigo.</p>
+                </div>
+            </div>
+
             <div class="button-container">
                 <a href="/aboutme" class="button">About Me</a>
-
-                <!-- <a href="/admin" class="button">Go to Admin</a> -->
-
                 <a href="/inferno" class="button">Inferno</a>
-
-                <a id="openToolsPopup" class="button">Herramientas</a>
+                <a id="openToolsPopup" class="button" role="button" tabindex="0">Herramientas</a>
 
                 <!-- Popup de Herramientas -->
                 <div id="toolsPopup" class="tools-popup">
@@ -35,20 +59,20 @@
                         <div class="tools-list">
                             <div class="tool-item">
                                 <a href="/shortener">
-                                <img src="CSS/popupTools/shortener.png" alt="Shortener">
-                                <p>Shortener</p>
+                                    <img src="CSS/popupTools/shortener.png" alt="Shortener">
+                                    <p>Shortener</p>
                                 </a>
                             </div>
                             <div class="tool-item">
                                 <a href="/videos/">
-                                <img src="CSS/popupTools/video.png" alt="Videos">
-                                <p>FondoStreaming</p>
+                                    <img src="CSS/popupTools/video.png" alt="Videos">
+                                    <p>FondoStreaming</p>
                                 </a>
                             </div>
                             <div class="tool-item">
                                 <a href="/icecast/">
-                                <img src="CSS/popupTools/radio.png" alt="FondoRadio">
-                                <p>FondoRadio</p>
+                                    <img src="CSS/popupTools/radio.png" alt="FondoRadio">
+                                    <p>FondoRadio</p>
                                 </a>
                             </div>
                         </div>
@@ -64,6 +88,6 @@
 
     <script src="JavaScript/index.js"></script>
     <script src="JavaScript/popup.js"></script>
-
+    <script src="JavaScript/terminal.js"></script>
 </body>
 </html>

@@ -1,4 +1,14 @@
+@import url("exit-button.css"); /* botón EXIT compartido (una sola definición) */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 body {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 12px;
     font-family: 'Courier New', Courier, monospace;
     background-color: #000;
     color: #00ff00;
@@ -9,10 +19,14 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
 }
 
 /* Header */
 .header {
+    box-sizing: border-box;
+    max-width: 100%;
     background-color: #000;
     border: 2px solid #00ff00;
     padding: 10px;
@@ -21,12 +35,14 @@ body {
 }
 
 .header h1 {
-    font-size: 36px;
+    font-size: clamp(1.5rem, 5vw, 2.25rem); /* antes 36px fijos */
+    overflow-wrap: anywhere;
     color: #00ff00;
     text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #00ff00;
 }
 
 .footer {
+    box-sizing: border-box; /* antes el padding hacía el footer más ancho que la pantalla */
     background-color: #000;
     color: #00ff00;
     padding: 10px;
@@ -45,53 +61,6 @@ body {
     border: 3px solid #00ff00;
 }
 
-.return-button {
-    position: fixed;
-    top: 2%;
-    left: 2%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 5px 10px;
-    background-color: #00ff00;
-    border: 2px solid #00ff00;
-    width: 100px;
-    text-decoration: none;
-    box-shadow: 0 0 5px rgba(0, 255, 0, 0.8);
-    z-index: 100;
-}
-
-.exit-text {
-    font-size: 1.2em;
-    font-weight: bold;
-    color: #000;
-    margin-right: 5px;
-}
-
-.exit-icon img {
-    width: 30px;
-    transition: transform 0.3s ease-in-out;
-}
-
-/* Estilo para el texto EXIT */
-.return-button:hover .exit-text {
-    color: #00ff00;
-}
-
-/* Efecto en el ícono al pasar el ratón */
-.return-button:hover .exit-icon img {
-    transform: translateX(10px);  /* Mover el muñeco a la derecha */
-    filter: drop-shadow(0 0 10px rgba(0, 255, 0, 0.8));
-}
-
-/* Estilo del botón al pasar el ratón */
-.return-button:hover {
-    background-color: #000;
-    color: #00ff00;
-    box-shadow: 0 0 20px rgba(0, 255, 0, 0.9);
-    transition: all 0.3s ease;
-}
-
 canvas {
     position: fixed;
     top: 0;
@@ -100,6 +69,7 @@ canvas {
     width: 100%;
     height: 100%;
     z-index: -1;
+    pointer-events: none;
 }
 
 /* Contenedor del video */
@@ -119,6 +89,7 @@ canvas {
     width: 100%;
     max-width: 1100px;
     height: auto;
+    aspect-ratio: 16 / 9; /* mantiene la proporción del reproductor al cambiar de pantalla */
 }
 
 /* Cambiar los controles del video */
@@ -152,4 +123,33 @@ canvas {
 .vjs-matrix .vjs-poster {
     background: rgba(0, 0, 0, 0.6);
     color: #00ff00;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 56px 8px 8px; /* sitio arriba para el botón EXIT fijo */
+        font-size: 16px;
+    }
+
+    .content img {
+        width: 80%;
+    }
+
+    .footer {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .content img {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+    }
 }
